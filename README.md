@@ -11,7 +11,7 @@ Sistem toko online untuk UMKM batik dengan 3 pegawai tanpa staf IT: katalog prod
 | 24161562032 | Fakhroni Achmadi | Analis solusi & biaya |
 
 ## Aplikasi dasar
-Buku tamu dari repo cc-24161562036-app milik Mahya Dina, dipilih karena sudah berjalan dengan docker compose (P7) dan manifest Kubernetes (P8) sudah disiapkan. (Ubah kalimat ini sesuai alasanmu.)
+Buku tamu dari repo cc-24161562036-app milik Mahya Dina, dipilih karena sudah berjalan dengan docker compose (P7) dan manifest Kubernetes (P8) sudah disiapkan. 
 
 ## Cara menjalankan
 - Docker compose (P7): `docker compose up -d --build`, buka localhost:8080
