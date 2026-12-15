@@ -20,14 +20,25 @@ Asumsi tambahan kelompok C (bukan dari `kebutuhan.md`):
 - Transfer keluar: ±40 GB/bulan normal, ±400 GB/bulan puncak.
 - Object storage foto produk: 5 GB.
 - Puncak dianggap 1 bulan per tahun; sisanya 11 bulan normal.
-- Biaya = rata-rata tahunan: (11 × normal + 1 × puncak) ÷ 12, mencakup komputasi, database, storage, dan transfer keluar. Sumber: kalkulator harga resmi, region Jakarta, kurs 1 USD = Rp … (isi).
 
-| Alternatif | Layanan + padanan (2 provider) | Biaya normal | Biaya puncak | Rata-rata/bulan | Lolos? |
-|---|---|---|---|---|---|
-| ALT 1: VM / IaaS | AWS EC2 · Google Compute Engine | … | … | … | Lolos |
-| ALT 2: PaaS | AWS Elastic Beanstalk · Google App Engine | … | … | … | Lolos |
-| ALT 3: Kubernetes terkelola | AWS EKS · Google GKE | … | … | … | Lolos |
-| ALT 4: Serverless | AWS Lambda · Google Cloud Run functions | … | … | … | Lolos |
+Sumber biaya: AWS Pricing Calculator, region Asia Pacific (Jakarta), 15 Desember 2026.
+- Estimasi normal: https://calculator.aws/#/estimate?id=cee8efd6a40fc86afd9e80b565a9753569a2687b
+- Estimasi puncak: https://calculator.aws/#/estimate?id=cb16ec0f6789b91883158398367cef8b2750d13b
+
+Catatan: t3.micro (2 vCPU, 1 GiB) dipakai sebagai padanan 1 vCPU / 1 GB. Database normal memakai db.t3.small dengan storage 20 GB (minimum kalkulator; kebutuhan 12,3 GB), puncak memakai db.t3.medium dengan storage 120 GB, keduanya Single-AZ. Transfer keluar normal 40 GB dihitung manual (±0,132 USD/GB ≈ 5,28 USD) karena belum ada di estimasi normal. Biaya rata-rata/bulan = (11 × normal + 1 × puncak) ÷ 12, mencakup komputasi, database, storage, dan transfer keluar.
+
+Kurs: 1 USD = Rp 18.421 (JISDOR Bank Indonesia, 14 Desember 2026). Catatan: JISDOR untuk Selasa, 15 Desember 2026 belum dipublikasikan karena baru dirilis Bank Indonesia sekitar pukul 15.00 WIB.
+
+| Alternatif | Layanan + padanan (2 provider) | Biaya normal (USD) | Biaya puncak (USD) | Rata-rata/bulan (USD) | Rata-rata/bulan (Rp) | Lolos? |
+|---|---|---|---|---|---|---|
+| ALT 1: VM / IaaS | AWS EC2 · Google Compute Engine | 60,61 | 197,47 | ±72 | ±Rp 1,33 juta | Lolos |
+| ALT 2: PaaS | AWS Elastic Beanstalk (biaya = EC2 di bawahnya) · Google App Engine | 60,61 | 197,47 | ±72 | ±Rp 1,33 juta | Lolos |
+| ALT 3: Kubernetes terkelola | AWS EKS · Google GKE | ±163 (perkiraan) | ±309 (perkiraan) | ±175 | ±Rp 3,23 juta | Lolos |
+| ALT 4: Serverless | AWS Lambda · Google Cloud Run functions | ±53 (perkiraan) | ±196 (perkiraan) | ±65 | ±Rp 1,20 juta | Lolos |
+
+Sebagai gambaran untuk PaaS: biaya normal ±Rp 1,12 juta/bulan dan biaya bulan puncak ±Rp 3,64 juta/bulan.
+
+ALT 1 dan ALT 2 dari kalkulator AWS. ALT 3 dan ALT 4 adalah perkiraan berdasarkan harga publik (biaya klaster EKS ±73 USD/bulan ditambah node; Lambda dan API Gateway untuk ±1 juta dan ±10 juta request), bukan hasil kalkulator. Database, storage, dan transfer sama untuk semua alternatif, sehingga pembeda biaya ada di komputasi dan biaya tetap.
 
 ## 3. Kriteria dan bobot (total 100)
 
@@ -56,7 +67,7 @@ Bobot tertinggi: **Biaya**, karena UMKM beranggaran kecil dan beban sepi di luar
 | Nilai total | 100 | 2,50 | 4,35 | 2,40 | 3,70 |
 
 Alasan skor:
-- **Biaya:** VM bayar 24 jam walau sepi (3); PaaS bisa diskalakan turun di luar musim (4); K8s ada biaya klaster dan node minimum (2); serverless bayar per pemakaian (4).
+- **Biaya:** harga sewa VM sama dengan PaaS (±72 USD/bulan), tetapi biaya totalnya lebih tinggi karena kapasitas puncak harus disiapkan manual dan ada waktu admin untuk patch OS (3); PaaS auto scaling dan bisa turun di luar musim (4); K8s ada biaya klaster tetap ±73 USD/bulan dan node minimum (2); serverless bayar per pemakaian (4).
 - **Keahlian tim:** VM harus patch OS sendiri (2); PaaS cukup unggah aplikasi (5); K8s butuh admin klaster (1); serverless butuh aplikasi ditulis ulang menjadi fungsi (3).
 - **Skalabilitas:** lonjakan 5–10× saat Harbolnas/Lebaran: VM manual (2); PaaS auto scaling (4); K8s dan serverless sangat elastis (5).
 - **Kepatuhan:** PaaS dan serverless mengelola patch dan enkripsi bawaan (4); VM dan K8s bergantung konfigurasi sendiri (3).
