@@ -1,5 +1,5 @@
 # 0002 · Data memakai PostgreSQL terkelola, foto produk di object storage
-Status: Diusulkan · Tanggal: 2026-12-16
+Status: Diterima · Tanggal: 2026-12-16
 
 ## Konteks
 Sistem menyimpan data pelanggan (nama, alamat, HP), produk, dan pesanan yang saling berelasi. Kebutuhan disk 1 tahun ±12,3 GB (1.000 pengguna) sampai ±120,3 GB (10.000 pengguna), sudah termasuk backup. Pada pengukuran P8, CPU database (110,03%) lebih cepat habis daripada CPU aplikasi (74,80%). Aplikasi dasar sudah memakai PostgreSQL. Di P8 (B.8), database yang berjalan di Pod tanpa volume kehilangan seluruh data saat dimatikan, dan tim toko tidak punya admin database.
