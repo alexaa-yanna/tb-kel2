@@ -1,5 +1,5 @@
 # 0003 · Provider AWS di region Jakarta (ap-southeast-3)
-Status: Diusulkan · Tanggal: 2026-12-16
+Status: Diterima · Tanggal: 2026-12-16
 
 ## Konteks
 Toko batik adalah UMKM swasta (lingkup privat). Menurut PP 71/2019 Pasal 21, sistem privat boleh berada di luar negeri asal pengawasan tetap efektif, jadi region Indonesia bukan syarat wajib dan tidak ada alternatif yang GUGUR. Data pribadi pelanggan tetap tunduk pada UU PDP dan PP 33/2026 (berlaku 16 Januari 2027): transfer ke luar negeri bertingkat dan kegagalan pelindungan harus diberitahukan paling lambat 3 × 24 jam. Pelanggan berada di Indonesia dengan target p95 < 3 detik, dan toko wajib terdaftar sebagai PSE privat sebelum dibuka.
