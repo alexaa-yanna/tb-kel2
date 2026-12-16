@@ -1,5 +1,5 @@
 # 0001 · Aplikasi toko batik dijalankan di PaaS
-Status: Diusulkan · Tanggal: 2026-12-16
+Status: Diterima · Tanggal: 2026-12-16
 
 ## Konteks
 Toko batik UMKM dikelola 3 pegawai tanpa staf IT dengan anggaran kecil. Bebannya musiman: kondisi normal ±1.000 pengguna (20 RPS, 1 instance 1 vCPU / 1 GB) dan puncak Harbolnas/Lebaran ±10.000 pengguna (200 RPS, 4 instance), naik 5–10 kali. Target layanan 99,5% uptime per bulan dan p95 < 3 detik. Kriteria berbobot tertinggi adalah Biaya (30), disusul Keahlian tim (25). Aplikasi sudah dikemas sebagai container (Dockerfile P7).
