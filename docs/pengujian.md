@@ -14,3 +14,24 @@
 | Sistem dapat pulih setelah terjadi gangguan. | Melakukan pengujian pemulihan sebanyak 3 kali dan mencatat waktu pemulihan. | MTTR kurang dari 5 menit. |
 
 **Catatan:** Target uptime 99,5% berasal dari P9. Target MTTR 5 menit merupakan target pengujian yang perlu dikonfirmasi kelompok. Jumlah VU pengujian dibatasi maksimal 100 sesuai Modul P10.
+
+
+## D.2 Tabel 2: Hasil Uji Fungsional (compose di Codespaces, 17 Desember 2026)
+
+| ID | Langkah | Diharapkan | Aktual | Status |
+|---|---|---|---|---|
+| F-01 | Buka halaman utama | 200, judul tampil | 200, judul tampil | Lulus |
+| F-02 | Simpan nama "Lia" | 302, nama muncul di daftar | 302, daftar belum dicek | Belum lengkap |
+| F-03 | Simpan nama kosong | 400 | 400 | Lulus |
+| F-04 | Kirim nama berupa array | 400 | belum diuji | Belum |
+| F-05 | Alamat tidak ada | 404 | belum diuji | Belum |
+| F-06 | Cek /health | 200 | 200, db ok | Lulus |
+| F-07 | /health saat DB mati | 503 | belum diuji | Belum |
+
+## F.3 Tabel 4: Reliability
+
+| Pengukuran | Hasil |
+|---|---|
+| Waktu pulih uji 1 / 2 / 3 | belum diuji |
+| MTTR | belum diuji |
+| Kode selain 200 saat deploy | belum diuji |
