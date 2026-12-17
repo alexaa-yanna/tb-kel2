@@ -20,3 +20,4 @@ Buku tamu dari repo cc-24161562036-app milik Mahya Dina, dipilih karena sudah be
 ## Dokumen desain
 - [Kebutuhan](docs/kebutuhan.md) · [Keputusan](docs/keputusan.md)
 - [Arsitektur](docs/arsitektur.md) · [ADR](docs/adr/)
+- Deploy otomatis ke Railway lewat GitHub Actions.
